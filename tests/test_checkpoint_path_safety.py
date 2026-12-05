@@ -42,7 +42,12 @@ class CheckpointPathSafetyTests(unittest.TestCase):
         except (OSError, NotImplementedError) as exc:
             self.skipTest("symlinks unavailable: %s" % exc)
         journal = self.folder / worldheart.EVENT_FILE
-        before_journal = journal.read_bytes()
+        if all(getattr(os, flag, None) is not None
+               for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+            before_journal = journal.read_bytes()
+        else:
+            self.assertFalse(journal.exists())
+            before_journal = None
 
         with self.assertRaisesRegex(OSError, "Unsafe checkpoint path"):
             worldheart.World.load(str(self.latest))
@@ -51,7 +56,7 @@ class CheckpointPathSafetyTests(unittest.TestCase):
 
         self.assertTrue(self.latest.is_symlink())
         self.assertEqual(target.read_bytes(), original)
-        self.assertEqual(journal.read_bytes(), before_journal)
+        self.assertEqual(journal.read_bytes() if journal.exists() else None, before_journal)
         self.assertFalse(Path(str(self.latest) + ".tmp").exists())
 
     def test_multiple_hard_links_cannot_split_checkpoint_history(self):
@@ -64,7 +69,12 @@ class CheckpointPathSafetyTests(unittest.TestCase):
         except (OSError, NotImplementedError) as exc:
             self.skipTest("hard links unavailable: %s" % exc)
         journal = self.folder / worldheart.EVENT_FILE
-        before_journal = journal.read_bytes()
+        if all(getattr(os, flag, None) is not None
+               for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+            before_journal = journal.read_bytes()
+        else:
+            self.assertFalse(journal.exists())
+            before_journal = None
 
         with self.assertRaisesRegex(OSError, "Unsafe checkpoint path"):
             worldheart.World.load(str(self.latest))
@@ -73,7 +83,7 @@ class CheckpointPathSafetyTests(unittest.TestCase):
 
         self.assertEqual(target.read_bytes(), original)
         self.assertEqual(self.latest.read_bytes(), original)
-        self.assertEqual(journal.read_bytes(), before_journal)
+        self.assertEqual(journal.read_bytes() if journal.exists() else None, before_journal)
         self.assertFalse(Path(str(self.latest) + ".tmp").exists())
 
     @unittest.skipUnless(hasattr(os, "mkfifo"), "FIFO creation unavailable")
