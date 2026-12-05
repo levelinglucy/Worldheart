@@ -45,14 +45,19 @@ class CheckpointTempSafetyTests(unittest.TestCase):
         evidence = b'{"partial":"interrupted checkpoint bytes'
         pending.write_bytes(evidence)
         events = Path(worldheart.SAVE_DIR) / worldheart.EVENT_FILE
-        event_bytes = events.read_bytes()
+        if all(getattr(os, flag, None) is not None
+               for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+            event_bytes = events.read_bytes()
+        else:
+            self.assertFalse(events.exists())
+            event_bytes = None
 
         with self.assertRaises(FileExistsError):
             world.save()
 
         self.assertEqual(primary.read_bytes(), original)
         self.assertEqual(pending.read_bytes(), evidence)
-        self.assertEqual(events.read_bytes(), event_bytes)
+        self.assertEqual(events.read_bytes() if events.exists() else None, event_bytes)
 
     def test_stale_temp_survives_when_primary_is_missing(self):
         world = worldheart.World(seed=8102)
