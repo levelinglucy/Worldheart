@@ -36,6 +36,13 @@ class JournalPathTests(unittest.TestCase):
         world = worldheart.World(seed=901)
         world.event("TEST_EVENT", {"value": 3})
         journal = self.folder / worldheart.EVENT_FILE
+        self.assertEqual([event["kind"] for event in world.events],
+                         ["GENESIS", "TEST_EVENT"])
+        self.assertEqual(world.events[-1]["data"], {"value": 3})
+        if any(getattr(os, flag, None) is None
+               for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+            self.assertFalse(journal.exists())
+            return
         records = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
         self.assertEqual([record["kind"] for record in records], ["GENESIS", "TEST_EVENT"])
         self.assertEqual(records[-1]["data"], {"value": 3})
@@ -90,11 +97,28 @@ class JournalPathTests(unittest.TestCase):
     def test_missing_os_guard_keeps_memory_and_skips_disk_journal(self):
         world = worldheart.World(seed=904)
         journal = self.folder / worldheart.EVENT_FILE
-        before = journal.read_bytes()
-        with mock.patch.object(worldheart.os, "O_NOFOLLOW", None):
-            world.event("SKIPPED_TO_DISK", {"why": "unsafe platform"})
-        self.assertEqual(journal.read_bytes(), before)
-        self.assertEqual(world.events[-1]["kind"], "SKIPPED_TO_DISK")
+        for flag in ("O_NOFOLLOW", "O_NONBLOCK"):
+            for existing in (False, True):
+                with self.subTest(flag=flag, existing=existing):
+                    if journal.exists():
+                        journal.unlink()
+                    sentinel = b"PROTECTED\\n"
+                    if existing:
+                        journal.write_bytes(sentinel)
+                    before = len(world.events)
+                    data = {"flag": flag, "existing": existing}
+                    with mock.patch.object(worldheart.os, flag, None, create=True):
+                        with mock.patch.object(worldheart.os, "open",
+                                               wraps=worldheart.os.open) as opened:
+                            world.event("SKIPPED_TO_DISK", data)
+                        opened.assert_not_called()
+                    self.assertEqual(len(world.events), before + 1)
+                    self.assertEqual(world.events[-1]["kind"], "SKIPPED_TO_DISK")
+                    self.assertEqual(world.events[-1]["data"], data)
+                    if existing:
+                        self.assertEqual(journal.read_bytes(), sentinel)
+                    else:
+                        self.assertFalse(journal.exists())
 
     @unittest.skipUnless(hasattr(os, "mkfifo") and hasattr(os, "O_NONBLOCK"),
                          "nonblocking FIFO support unavailable")
