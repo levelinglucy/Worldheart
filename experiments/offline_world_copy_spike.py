@@ -46,7 +46,9 @@ def _scan_regular(data):
     result = {}
     with os.scandir(data) as it:
         for entry in it:
-            before = entry.stat(follow_symlinks=False)
+            # Windows DirEntry.stat may omit device, inode and link count.
+            # Use fresh non-following path metadata for the identity contract.
+            before = os.lstat(entry.path)
             if not stat.S_ISREG(before.st_mode):
                 raise OSError("source contains symlink, directory or special file: " + entry.name)
             if len(result) >= _MAX_FILES or before.st_size > _MAX_FILE_BYTES:
