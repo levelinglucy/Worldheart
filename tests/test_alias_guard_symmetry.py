@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-from contextlib import contextmanager, ExitStack
+from contextlib import contextmanager
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,10 +33,17 @@ GUARD_CASES = (
 
 @contextmanager
 def missing_flags(*names):
-    with ExitStack() as stack:
-        for name in names:
-            stack.enter_context(mock.patch.object(os, name, create=True))
-            delattr(os, name)
+    original = worldheart.os
+
+    class WithoutFlags:
+        def __getattr__(self, name):
+            if name in names:
+                raise AttributeError(name)
+            return getattr(original, name)
+
+    # Do not alter the process-wide os module: tempfile/shutil and Windows
+    # already-missing attributes must remain unaffected by this fixture.
+    with mock.patch.object(worldheart, "os", WithoutFlags()):
         yield
 
 
@@ -81,6 +88,15 @@ class AliasGuardSymmetryTests(unittest.TestCase):
 
         with mock.patch.object(worldheart, "checkpoint_target", side_effect=resolve):
             self.assert_missing_flags_refusal()
+
+    def test_already_missing_flags_remain_missing(self):
+        with missing_flags(*GUARD_CASES[-1]):
+            outer = worldheart.os
+            self.test_missing_flags_refusal_without_symlink_privilege()
+            self.assertIs(worldheart.os, outer)
+            self.assertFalse(hasattr(worldheart.os, "O_NOFOLLOW"))
+            self.assertFalse(hasattr(worldheart.os, "O_NONBLOCK"))
+        self.assertIs(worldheart.os, os)
 
     def create_alias(self):
         try:
