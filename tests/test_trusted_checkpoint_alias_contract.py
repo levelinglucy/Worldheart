@@ -35,6 +35,31 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         self.target = self.data / "original.wh"
         self.alias = self.data / worldheart.SAVE_FILE
 
+    def create_fixture_link(self, path, target):
+        # Windows can expose symlink() without granting creation privilege.
+        # Only the known privilege failure (or missing implementation) is a
+        # skip here; unexpected fixture errors must still surface.
+        try:
+            path.symlink_to(target)
+        except NotImplementedError as exc:
+            self.skipTest("symlink unavailable: %s" % exc)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != 1314:
+                raise
+            self.skipTest("symlink privilege unavailable: %s" % exc)
+
+    def test_fixture_link_privilege_failure_is_skip(self):
+        error = OSError("synthetic privilege failure")
+        error.winerror = 1314
+        with mock.patch.object(Path, "symlink_to", side_effect=error):
+            with self.assertRaisesRegex(unittest.SkipTest, "privilege unavailable"):
+                self.create_fixture_link(self.alias, "missing.wh")
+
+    def test_fixture_link_unexpected_failure_is_not_skip(self):
+        with mock.patch.object(Path, "symlink_to", side_effect=FileExistsError("unexpected collision")):
+            with self.assertRaises(FileExistsError):
+                self.create_fixture_link(self.alias, "missing.wh")
+
     def make_alias(self, seed=9801):
         w = worldheart.World(seed=seed)
         w.save(str(self.target))
@@ -66,7 +91,7 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         unresolved = self.data / "older_world.wh.tmp"
         source.rename(unresolved)
         before = unresolved.read_bytes()
-        self.alias.symlink_to(unresolved.name)
+        self.create_fixture_link(self.alias, unresolved.name)
         with self.assertRaisesRegex(OSError, "Unsafe checkpoint path"):
             worldheart.World.load()
         with self.assertRaisesRegex(OSError, "Unsafe checkpoint path"):
@@ -164,7 +189,7 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         self.assertTrue(self.alias.is_symlink())
 
     def test_dangling_relative_alias_refused_and_retained(self):
-        self.alias.symlink_to("missing.wh")
+        self.create_fixture_link(self.alias, "missing.wh")
         with self.assertRaises(OSError):
             worldheart.World.load()
         with self.assertRaises(OSError):
