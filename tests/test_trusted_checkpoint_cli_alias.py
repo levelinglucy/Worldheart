@@ -53,9 +53,24 @@ class TrustedCheckpointCliAliasTests(unittest.TestCase):
         self.assertTrue(self.target.is_file())
         self.assertFalse(Path(str(self.latest) + ".tmp").exists())
 
+    def guarded_alias_supported(self):
+        return hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_NONBLOCK")
+
+    def assert_unsupported_recovery(self, result, before):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Recovery failed:", result.stdout)
+        self.assertIn("no safe descriptor flags", result.stdout)
+        self.assertIn("Existing checkpoint preserved", result.stdout)
+        self.assert_alias_untouched()
+        self.assertEqual(self.target.read_bytes(), before)
+
     def test_actual_cli_resume_and_quit_preserves_alias(self):
         before = self.target.read_bytes()
         result = self.run_cli("\nq\n")
+        if not self.guarded_alias_supported():
+            self.assert_unsupported_recovery(result, before)
+            self.assertFalse(Path(str(self.target) + ".tmp").exists())
+            return
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
         self.assertIn("Recovered transition", result.stdout)
         self.assertIn("Preserved:", result.stdout)
@@ -83,9 +98,12 @@ class TrustedCheckpointCliAliasTests(unittest.TestCase):
         unresolved = Path(str(self.target) + ".tmp")
         unresolved.write_bytes(b"recoverable-staging-evidence")
         result = self.run_cli("\nq\n")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Recovered transition", result.stdout)
-        self.assertIn("Unresolved checkpoint temp", result.stderr)
+        if self.guarded_alias_supported():
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Recovered transition", result.stdout)
+            self.assertIn("Unresolved checkpoint temp", result.stderr)
+        else:
+            self.assert_unsupported_recovery(result, before)
         self.assert_alias_untouched()
         self.assertEqual(self.target.read_bytes(), before)
         self.assertEqual(unresolved.read_bytes(), b"recoverable-staging-evidence")
