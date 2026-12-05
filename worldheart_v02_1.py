@@ -844,6 +844,10 @@ class World:
         alias_binding = None
         if replace_existing:
             filename, alias_binding = checkpoint_target(filename)
+            if alias_binding is not None and not (
+                hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_NONBLOCK")
+            ):
+                raise OSError("Unsafe checkpoint path %r: no safe descriptor flags" % requested_filename)
         state = pickle.dumps(self, protocol=pickle.HIGHEST_PROTOCOL)
         payload = zlib.compress(state, 6)
         envelope = {
