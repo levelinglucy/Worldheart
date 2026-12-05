@@ -62,14 +62,19 @@ class CounterfactualIsolationTests(unittest.TestCase):
             path = Path(candidate.SAVE_DIR) / candidate.SAVE_FILE
             events = Path(candidate.SAVE_DIR) / candidate.EVENT_FILE
             before_checkpoint = path.read_bytes()
-            before_events = events.read_bytes()
+            if all(getattr(os, flag, None) is not None
+                   for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+                before_events = events.read_bytes()
+            else:
+                self.assertFalse(events.exists())
+                before_events = None
             before_world = pickle.dumps(world)
             before_files = sorted(p.name for p in Path(candidate.SAVE_DIR).iterdir())
 
             result = candidate.counterfactual_probe(world, steps=2)
             self.assertIsNotNone(result)
             self.assertEqual(before_checkpoint, path.read_bytes())
-            self.assertEqual(before_events, events.read_bytes())
+            self.assertEqual(events.read_bytes() if events.exists() else None, before_events)
             self.assertEqual(before_world, pickle.dumps(world))
             self.assertEqual(before_files, sorted(p.name for p in Path(candidate.SAVE_DIR).iterdir()))
 
