@@ -85,11 +85,16 @@ class LegacyCliRecoveryTests(unittest.TestCase):
         self.assertIn(b"__main__", self.uncompressed_state(updated))
 
         # Only the ordinary CLI quit may append an event; the probe must not.
-        old_events = before_files[EVENTS].decode("utf-8").splitlines()
-        new_events = after_files[EVENTS].decode("utf-8").splitlines()
-        self.assertEqual(new_events[:len(old_events)], old_events)
-        self.assertEqual(len(new_events), len(old_events) + 1)
-        self.assertEqual(json.loads(new_events[-1])["kind"], "CHECKPOINT")
+        if all(getattr(os, flag, None) is not None
+               for flag in ("O_NOFOLLOW", "O_NONBLOCK")):
+            old_events = before_files[EVENTS].decode("utf-8").splitlines()
+            new_events = after_files[EVENTS].decode("utf-8").splitlines()
+            self.assertTrue(after_files[EVENTS].startswith(before_files[EVENTS]))
+            self.assertEqual(new_events[:len(old_events)], old_events)
+            self.assertEqual(len(new_events), len(old_events) + 1)
+            self.assertEqual(json.loads(new_events[-1])["kind"], "CHECKPOINT")
+        else:
+            self.assertEqual(after_files[EVENTS], before_files[EVENTS])
         return after_files
 
     def test_legacy_cli_checkpoint_resumes_and_resaves(self):
