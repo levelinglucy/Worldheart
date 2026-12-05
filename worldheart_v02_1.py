@@ -163,7 +163,7 @@ def checkpoint_target(filename):
     # *.tmp is Worldheart's unresolved checkpoint publication evidence.
     # A valid-looking staged envelope must not be promoted into a live alias
     # and then overwritten by a routine rolling save.
-    if link_text.endswith(".tmp"):
+    if link_text.lower().endswith(".tmp"):
         raise OSError(
             "Unsafe checkpoint path %r: alias target is unresolved checkpoint staging evidence"
             % filename
