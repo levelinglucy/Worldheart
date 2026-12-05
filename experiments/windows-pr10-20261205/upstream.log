@@ -1,0 +1,603 @@
+NTFS
+3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]
+win32 AMD64 10.0.26200
+{'O_NOFOLLOW': None, 'O_NONBLOCK': None, 'O_BINARY': 32768}
+test_explicit_copy_migrates_hardlink_without_splitting_original (test_alias_compatibility_probe.IntegratedAliasProbeTests.test_explicit_copy_migrates_hardlink_without_splitting_original) ... ok
+test_external_alias_is_not_resolved (test_alias_compatibility_probe.IntegratedAliasProbeTests.test_external_alias_is_not_resolved) ... skipped "symlinks unsupported here: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-outside-40yk2dj_\\\\outside.wh' -> '<WORK_ROOT>\\\\worldheart-integrated-alias-9oc1d00v\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_hardlinked_target_cannot_be_safely_replaced (test_alias_compatibility_probe.IntegratedAliasProbeTests.test_hardlinked_target_cannot_be_safely_replaced) ... skipped "symlinks unsupported here: [WinError 1314] A required privilege is not held by the client: 'trusted_original.wh' -> '<WORK_ROOT>\\\\worldheart-integrated-alias-242c2itq\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_real_world_roundtrip_via_checked_direct_target_preserves_symlink (test_alias_compatibility_probe.IntegratedAliasProbeTests.test_real_world_roundtrip_via_checked_direct_target_preserves_symlink) ... skipped "symlinks unsupported here: [WinError 1314] A required privilege is not held by the client: 'trusted_original.wh' -> '<WORK_ROOT>\\\\worldheart-integrated-alias-6_uygz_m\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_stale_target_temp_blocks_actual_save_and_preserves_alias (test_alias_compatibility_probe.IntegratedAliasProbeTests.test_stale_target_temp_blocks_actual_save_and_preserves_alias) ... skipped "symlinks unsupported here: [WinError 1314] A required privilege is not held by the client: 'trusted_original.wh' -> '<WORK_ROOT>\\\\worldheart-integrated-alias-4feo5m5f\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_fifo_latest_cannot_block_loading (test_checkpoint_path_safety.CheckpointPathSafetyTests.test_fifo_latest_cannot_block_loading) ... skipped 'FIFO creation unavailable'
+test_fifo_latest_is_not_replaced_by_save (test_checkpoint_path_safety.CheckpointPathSafetyTests.test_fifo_latest_is_not_replaced_by_save) ... skipped 'FIFO creation unavailable'
+test_multiple_hard_links_cannot_split_checkpoint_history (test_checkpoint_path_safety.CheckpointPathSafetyTests.test_multiple_hard_links_cannot_split_checkpoint_history) ... ERROR
+test_symlink_latest_is_not_read_or_replaced (test_checkpoint_path_safety.CheckpointPathSafetyTests.test_symlink_latest_is_not_read_or_replaced) ... skipped "symlinks unavailable: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-checkpoint-path-5wx63pf8\\\\WORLDHEART_V02_DATA\\\\other_world.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_dangling_latest_symlink_cannot_be_replaced_by_genesis (test_dangling_latest_path.DanglingCheckpointRecoveryTests.test_dangling_latest_symlink_cannot_be_replaced_by_genesis) ... skipped "symlinks unsupported: [WinError 1314] A required privilege is not held by the client: 'previous-world-recovery.wh' -> '<WORK_ROOT>\\\\worldheart-dangling-f764q7ax\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_integrity_mismatch_checkpoint_cannot_be_replaced_by_fallback_genesis (test_failed_recovery_refusal.FailedRecoveryRefusalTests.test_integrity_mismatch_checkpoint_cannot_be_replaced_by_fallback_genesis) ... ok
+test_malformed_json_checkpoint_cannot_be_replaced_by_fallback_genesis (test_failed_recovery_refusal.FailedRecoveryRefusalTests.test_malformed_json_checkpoint_cannot_be_replaced_by_fallback_genesis) ... ok
+test_publish_failure_keeps_old_fossil_and_cleans_stage (test_fossil_complete_publication.CompleteFossilPublicationTests.test_publish_failure_keeps_old_fossil_and_cleans_stage) ... ERROR
+test_serialization_failure_never_exposes_partial_final (test_fossil_complete_publication.CompleteFossilPublicationTests.test_serialization_failure_never_exposes_partial_final) ... ERROR
+test_existing_dangling_symlink_is_not_replaced (test_fossil_preservation.FossilPreservationTests.test_existing_dangling_symlink_is_not_replaced) ... skipped "symlinks unavailable: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-fossils-c51mjsud\\\\missing-target.json' -> 'WORLDHEART_V02_DATA\\\\fossil_000000000000.json'"
+test_existing_dangling_symlink_is_not_replaced (test_fossil_preservation.FossilPreservationTests.test_existing_dangling_symlink_is_not_replaced) ... ERROR
+test_repeated_same_tick_preserves_each_fossil (test_fossil_preservation.FossilPreservationTests.test_repeated_same_tick_preserves_each_fossil) ... ERROR
+test_same_tick_different_worlds_retain_both_fossils (test_fossil_preservation.FossilPreservationTests.test_same_tick_different_worlds_retain_both_fossils) ... ERROR
+test_fifo_event_journal_cannot_block_world_startup (test_journal_path_safety.JournalPathTests.test_fifo_event_journal_cannot_block_world_startup) ... skipped 'FIFO creation unavailable'
+test_fifo_with_reader_does_not_receive_event_bytes (test_journal_path_safety.JournalPathTests.test_fifo_with_reader_does_not_receive_event_bytes) ... skipped 'nonblocking FIFO support unavailable'
+test_journal_symlink_does_not_modify_other_file (test_journal_path_safety.JournalPathTests.test_journal_symlink_does_not_modify_other_file) ... skipped "symlinks unavailable: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-journal-ogqfzz15\\\\untouched.txt' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_events.jsonl'"
+test_missing_os_guard_keeps_memory_and_skips_disk_journal (test_journal_path_safety.JournalPathTests.test_missing_os_guard_keeps_memory_and_skips_disk_journal) ... ERROR
+test_regular_journal_still_appends_parseable_events (test_journal_path_safety.JournalPathTests.test_regular_journal_still_appends_parseable_events) ... ERROR
+test_legacy_cli_checkpoint_resumes_and_resaves (test_legacy_cli_recovery.LegacyCliRecoveryTests.test_legacy_cli_checkpoint_resumes_and_resaves) ... FAIL
+test_legacy_cli_checkpoint_survives_counterfactual_probe (test_legacy_cli_recovery.LegacyCliRecoveryTests.test_legacy_cli_checkpoint_survives_counterfactual_probe) ... FAIL
+test_different_tick_allows_distinct_named_snapshot (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_different_tick_allows_distinct_named_snapshot) ... ERROR
+test_existing_named_snapshot_survives_same_label_and_tick (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_snapshot_survives_same_label_and_tick) ... ERROR
+test_existing_named_snapshot_survives_same_label_and_tick (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_snapshot_survives_same_label_and_tick) ... ERROR
+test_existing_named_symlink_is_not_replaced (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_symlink_is_not_replaced) ... skipped "symlinks unavailable: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-named-imv4es7f\\\\original.txt' -> 'WORLDHEART_V02_DATA\\\\alias_t000000000000.wh'"
+test_existing_named_symlink_is_not_replaced (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_symlink_is_not_replaced) ... ERROR
+test_real_legacy_copy_recovers_and_saves_independently (test_offline_world_cli_recovery.OfflineWorldCliRecoveryTests.test_real_legacy_copy_recovers_and_saves_independently) ... skipped 'stopped-world copy-out requires hard-link and guarded-open support'
+test_real_legacy_copy_with_unresolved_temp_refuses_resave (test_offline_world_cli_recovery.OfflineWorldCliRecoveryTests.test_real_legacy_copy_with_unresolved_temp_refuses_resave) ... skipped 'stopped-world copy-out requires hard-link and guarded-open support'
+test_caught_error_after_manifest_replace_removes_owned_attempt (test_offline_world_copy_faults.OfflineCopyFaultTests.test_caught_error_after_manifest_replace_removes_owned_attempt) ... skipped 'copy-out requires hard links and guarded file descriptors'
+test_initial_source_scan_refusal_does_not_create_attempt_root (test_offline_world_copy_faults.OfflineCopyFaultTests.test_initial_source_scan_refusal_does_not_create_attempt_root) ... skipped 'copy-out requires hard links and guarded file descriptors'
+test_manifest_publication_refusal_removes_owned_attempt (test_offline_world_copy_faults.OfflineCopyFaultTests.test_manifest_publication_refusal_removes_owned_attempt) ... skipped 'copy-out requires hard links and guarded file descriptors'
+test_partial_manifest_json_failure_removes_owned_attempt (test_offline_world_copy_faults.OfflineCopyFaultTests.test_partial_manifest_json_failure_removes_owned_attempt) ... skipped 'copy-out requires hard links and guarded file descriptors'
+test_partially_written_copy_fault_removes_owned_attempt (test_offline_world_copy_faults.OfflineCopyFaultTests.test_partially_written_copy_fault_removes_owned_attempt) ... skipped 'copy-out requires hard links and guarded file descriptors'
+test_candidate_probe_preserves_world_and_files (test_probe_isolation.CounterfactualIsolationTests.test_candidate_probe_preserves_world_and_files) ... ERROR
+test_legacy_probe_does_write_live_artifacts (test_probe_isolation.CounterfactualIsolationTests.test_legacy_probe_does_write_live_artifacts)
+Reproduce the legacy bug without touching actual user data. ... ok
+test_multicheckpoint_horizon_preserves_disk_and_live_state (test_probe_isolation.CounterfactualIsolationTests.test_multicheckpoint_horizon_preserves_disk_and_live_state)
+Cross several would-be auto-save boundaries without external writes. ... ok
+test_private_fork_retains_in_memory_fossils_but_writes_nothing (test_probe_isolation.CounterfactualIsolationTests.test_private_fork_retains_in_memory_fossils_but_writes_nothing) ... ok
+test_regular_fork_and_legacy_checkpoint_compatibility (test_probe_isolation.CounterfactualIsolationTests.test_regular_fork_and_legacy_checkpoint_compatibility) ... ok
+test_seeded_transitions_remain_equivalent_to_original (test_probe_isolation.CounterfactualIsolationTests.test_seeded_transitions_remain_equivalent_to_original)
+The IO fix must not change ordinary VM evolution or observer metrics. ... ok
+test_normal_repeated_save_and_load_still_work (test_stale_checkpoint_temp.CheckpointTempSafetyTests.test_normal_repeated_save_and_load_still_work) ... ok
+test_stale_temp_survives_next_save_with_existing_primary (test_stale_checkpoint_temp.CheckpointTempSafetyTests.test_stale_temp_survives_next_save_with_existing_primary) ... ERROR
+test_stale_temp_survives_when_primary_is_missing (test_stale_checkpoint_temp.CheckpointTempSafetyTests.test_stale_temp_survives_when_primary_is_missing) ... ok
+test_plain_relative_dotdot_still_loads_and_saves (test_symlink_dotdot_checkpoint.SymlinkDotDotCheckpointPath.test_plain_relative_dotdot_still_loads_and_saves) ... skipped "directory symlinks unsupported: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-dotdot-path-0gy1ehgx\\\\protected\\\\nested' -> '<WORK_ROOT>\\\\worldheart-dotdot-path-0gy1ehgx\\\\work\\\\redirect'"
+test_reject_redirected_checkpoint_load (test_symlink_dotdot_checkpoint.SymlinkDotDotCheckpointPath.test_reject_redirected_checkpoint_load) ... skipped "directory symlinks unsupported: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-dotdot-path-898fgj0o\\\\protected\\\\nested' -> '<WORK_ROOT>\\\\worldheart-dotdot-path-898fgj0o\\\\work\\\\redirect'"
+test_reject_redirected_named_save (test_symlink_dotdot_checkpoint.SymlinkDotDotCheckpointPath.test_reject_redirected_named_save) ... skipped "directory symlinks unsupported: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-dotdot-path-1ulwcpxk\\\\protected\\\\nested' -> '<WORK_ROOT>\\\\worldheart-dotdot-path-1ulwcpxk\\\\work\\\\redirect'"
+test_reject_redirected_relative_paths (test_symlink_dotdot_checkpoint.SymlinkDotDotCheckpointPath.test_reject_redirected_relative_paths) ... skipped "directory symlinks unsupported: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-dotdot-path-mr522obt\\\\protected\\\\nested' -> '<WORK_ROOT>\\\\worldheart-dotdot-path-mr522obt\\\\work\\\\redirect'"
+test_reject_redirected_rolling_save (test_symlink_dotdot_checkpoint.SymlinkDotDotCheckpointPath.test_reject_redirected_rolling_save) ... skipped "directory symlinks unsupported: [WinError 1314] A required privilege is not held by the client: '<WORK_ROOT>\\\\worldheart-dotdot-path-rart5r54\\\\protected\\\\nested' -> '<WORK_ROOT>\\\\worldheart-dotdot-path-rart5r54\\\\work\\\\redirect'"
+test_alias_name_temp_also_blocks_save (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_alias_name_temp_also_blocks_save) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_alias_repoint_during_serialization_aborts_publication (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_alias_repoint_during_serialization_aborts_publication) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_alias_target_must_not_be_unresolved_staging_evidence (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_alias_target_must_not_be_unresolved_staging_evidence) ... ERROR
+test_alias_to_another_link_is_refused (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_alias_to_another_link_is_refused) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_dangling_relative_alias_refused_and_retained (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_dangling_relative_alias_refused_and_retained) ... ERROR
+test_stale_target_temp_refuses_save_without_touching_history (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_stale_target_temp_refuses_save_without_touching_history) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_start_new_world_via_aliased_history_requires_separate_directory (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_start_new_world_via_aliased_history_requires_separate_directory) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_symlinked_ancestor_refuses_load_and_both_save_modes (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_symlinked_ancestor_refuses_load_and_both_save_modes) ... skipped "directory symlinks unavailable: [WinError 1314] A required privilege is not held by the client: 'protected_history' -> 'WORLDHEART_V02_DATA\\\\redirect'"
+test_world_api_resumes_and_saves_through_trusted_relative_alias (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_world_api_resumes_and_saves_through_trusted_relative_alias) ... skipped "symlink unavailable: [WinError 1314] A required privilege is not held by the client: 'original.wh' -> 'WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_actual_cli_explicit_genesis_refuses_to_replace_alias (test_trusted_checkpoint_cli_alias.TrustedCheckpointCliAliasTests.test_actual_cli_explicit_genesis_refuses_to_replace_alias) ... skipped "symlink unavailable on this filesystem: [WinError 1314] A required privilege is not held by the client: 'private_world.wh' -> '<WORK_ROOT>\\\\worldheart-cli-alias-beoro2mn\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_actual_cli_resume_and_quit_preserves_alias (test_trusted_checkpoint_cli_alias.TrustedCheckpointCliAliasTests.test_actual_cli_resume_and_quit_preserves_alias) ... skipped "symlink unavailable on this filesystem: [WinError 1314] A required privilege is not held by the client: 'private_world.wh' -> '<WORK_ROOT>\\\\worldheart-cli-alias-jr8_ules\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+test_actual_cli_stale_target_temp_preserves_both_histories (test_trusted_checkpoint_cli_alias.TrustedCheckpointCliAliasTests.test_actual_cli_stale_target_temp_preserves_both_histories) ... skipped "symlink unavailable on this filesystem: [WinError 1314] A required privilege is not held by the client: 'private_world.wh' -> '<WORK_ROOT>\\\\worldheart-cli-alias-i548lrce\\\\WORLDHEART_V02_DATA\\\\worldheart_v02_latest.wh'"
+
+======================================================================
+ERROR: test_multiple_hard_links_cannot_split_checkpoint_history (test_checkpoint_path_safety.CheckpointPathSafetyTests.test_multiple_hard_links_cannot_split_checkpoint_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_checkpoint_path_safety.py", line 67, in test_multiple_hard_links_cannot_split_checkpoint_history
+    before_journal = journal.read_bytes()
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_publish_failure_keeps_old_fossil_and_cleans_stage (test_fossil_complete_publication.CompleteFossilPublicationTests.test_publish_failure_keeps_old_fossil_and_cleans_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-complete-fossils-oau21naz'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-complete-fossils-oau21naz'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-complete-fossils-oau21naz'
+
+======================================================================
+ERROR: test_serialization_failure_never_exposes_partial_final (test_fossil_complete_publication.CompleteFossilPublicationTests.test_serialization_failure_never_exposes_partial_final)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-complete-fossils-39lw8xgb'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-complete-fossils-39lw8xgb'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-complete-fossils-39lw8xgb'
+
+======================================================================
+ERROR: test_existing_dangling_symlink_is_not_replaced (test_fossil_preservation.FossilPreservationTests.test_existing_dangling_symlink_is_not_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-c51mjsud'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-fossils-c51mjsud'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-c51mjsud'
+
+======================================================================
+ERROR: test_repeated_same_tick_preserves_each_fossil (test_fossil_preservation.FossilPreservationTests.test_repeated_same_tick_preserves_each_fossil)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-m_kd8l77'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-fossils-m_kd8l77'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-m_kd8l77'
+
+======================================================================
+ERROR: test_same_tick_different_worlds_retain_both_fossils (test_fossil_preservation.FossilPreservationTests.test_same_tick_different_worlds_retain_both_fossils)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-5adpm5zk'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-fossils-5adpm5zk'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-fossils-5adpm5zk'
+
+======================================================================
+ERROR: test_missing_os_guard_keeps_memory_and_skips_disk_journal (test_journal_path_safety.JournalPathTests.test_missing_os_guard_keeps_memory_and_skips_disk_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_journal_path_safety.py", line 93, in test_missing_os_guard_keeps_memory_and_skips_disk_journal
+    before = journal.read_bytes()
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_regular_journal_still_appends_parseable_events (test_journal_path_safety.JournalPathTests.test_regular_journal_still_appends_parseable_events)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_journal_path_safety.py", line 39, in test_regular_journal_still_appends_parseable_events
+    records = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+                                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_different_tick_allows_distinct_named_snapshot (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_different_tick_allows_distinct_named_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-5iv4eci8'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-named-5iv4eci8'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-5iv4eci8'
+
+======================================================================
+ERROR: test_existing_named_snapshot_survives_same_label_and_tick (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_snapshot_survives_same_label_and_tick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_named_snapshot_preservation.py", line 39, in test_existing_named_snapshot_survives_same_label_and_tick
+    before_events = journal.read_bytes()
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_existing_named_snapshot_survives_same_label_and_tick (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_snapshot_survives_same_label_and_tick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-w11eb2k4'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-named-w11eb2k4'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-w11eb2k4'
+
+======================================================================
+ERROR: test_existing_named_symlink_is_not_replaced (test_named_snapshot_preservation.NamedSnapshotSafetyTests.test_existing_named_symlink_is_not_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-imv4es7f'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Access is denied: '<WORK_ROOT>\\worldheart-named-imv4es7f'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 924, in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                repeated=(path == name))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<PYTHON_HOME>\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\shutil.py", line 631, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<WORK_ROOT>\\worldheart-named-imv4es7f'
+
+======================================================================
+ERROR: test_candidate_probe_preserves_world_and_files (test_probe_isolation.CounterfactualIsolationTests.test_candidate_probe_preserves_world_and_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_probe_isolation.py", line 65, in test_candidate_probe_preserves_world_and_files
+    before_events = events.read_bytes()
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_stale_temp_survives_next_save_with_existing_primary (test_stale_checkpoint_temp.CheckpointTempSafetyTests.test_stale_temp_survives_next_save_with_existing_primary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_stale_checkpoint_temp.py", line 48, in test_stale_temp_survives_next_save_with_existing_primary
+    event_bytes = events.read_bytes()
+  File "<PYTHON_HOME>\Lib\pathlib\_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'WORLDHEART_V02_DATA\\worldheart_v02_events.jsonl'
+
+======================================================================
+ERROR: test_alias_target_must_not_be_unresolved_staging_evidence (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_alias_target_must_not_be_unresolved_staging_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_trusted_checkpoint_alias_contract.py", line 69, in test_alias_target_must_not_be_unresolved_staging_evidence
+    self.alias.symlink_to(unresolved.name)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 789, in symlink_to
+    os.symlink(target, self, target_is_directory)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1314] A required privilege is not held by the client: 'older_world.wh.tmp' -> 'WORLDHEART_V02_DATA\\worldheart_v02_latest.wh'
+
+======================================================================
+ERROR: test_dangling_relative_alias_refused_and_retained (test_trusted_checkpoint_alias_contract.TrustedCheckpointAliasContract.test_dangling_relative_alias_refused_and_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_trusted_checkpoint_alias_contract.py", line 167, in test_dangling_relative_alias_refused_and_retained
+    self.alias.symlink_to("missing.wh")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\pathlib\_local.py", line 789, in symlink_to
+    os.symlink(target, self, target_is_directory)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [WinError 1314] A required privilege is not held by the client: 'missing.wh' -> 'WORLDHEART_V02_DATA\\worldheart_v02_latest.wh'
+
+======================================================================
+FAIL: test_legacy_cli_checkpoint_resumes_and_resaves (test_legacy_cli_recovery.LegacyCliRecoveryTests.test_legacy_cli_checkpoint_resumes_and_resaves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_legacy_cli_recovery.py", line 99, in test_legacy_cli_checkpoint_resumes_and_resaves
+    self.resume_once(cwd, "y\nq\n", with_probe=False)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORK_ROOT>\checkout\tests\test_legacy_cli_recovery.py", line 91, in resume_once
+    self.assertEqual(len(new_events), len(old_events) + 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 4
+
+======================================================================
+FAIL: test_legacy_cli_checkpoint_survives_counterfactual_probe (test_legacy_cli_recovery.LegacyCliRecoveryTests.test_legacy_cli_checkpoint_survives_counterfactual_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORK_ROOT>\checkout\tests\test_legacy_cli_recovery.py", line 111, in test_legacy_cli_checkpoint_survives_counterfactual_probe
+    baseline = self.resume_once(control, "y\nq\n", with_probe=False)
+  File "<WORK_ROOT>\checkout\tests\test_legacy_cli_recovery.py", line 91, in resume_once
+    self.assertEqual(len(new_events), len(old_events) + 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 4
+
+----------------------------------------------------------------------
+Ran 60 tests in 30.794s
+
+FAILED (failures=2, errors=16, skipped=35)
+SUITE_EXIT=1

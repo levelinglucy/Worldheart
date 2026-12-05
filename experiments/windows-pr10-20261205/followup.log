@@ -1,0 +1,12 @@
+49190B337F7BC86BA68197FD22D3209BDF41C87BD6CD43D45C77E2DF8F834A65
+test_direntry_versus_stat_and_separate_flag_gate (__main__.WindowsFollowup.test_direntry_versus_stat_and_separate_flag_gate) ... ok
+test_directory_junction_is_refused (__main__.WindowsFollowup.test_directory_junction_is_refused) ... ok
+test_alias_descriptor_gate_does_not_open (__main__.WindowsFollowup.test_alias_descriptor_gate_does_not_open) ... ok
+test_ordinary_windows_save_does_not_append_journal (__main__.WindowsFollowup.test_ordinary_windows_save_does_not_append_journal) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.407s
+
+OK
+METADATA: DirEntry.stat nlink=0; os.stat(follow_symlinks=False) nlink=2
+FOLLOWUP_EXIT=0

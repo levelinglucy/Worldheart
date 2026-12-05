@@ -1,0 +1,35 @@
+revision: f938541e9d70797075cf22db749fe965d94de189
+python: 3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)] | 10.0.26200 AMD64
+filesystem: NTFS
+flags: {'O_NOFOLLOW': None, 'O_NONBLOCK': None, 'O_BINARY': 32768}
+test_corrupt_primary_preserves_both_without_genesis (__main__.WindowsCheckpoint.test_corrupt_primary_preserves_both_without_genesis) ... ok
+test_hard_link_load_save_and_research_copy_out_refuse (__main__.WindowsCheckpoint.test_hard_link_load_save_and_research_copy_out_refuse) ... FAIL
+test_interrupted_after_replace (__main__.WindowsCheckpoint.test_interrupted_after_replace) ... ok
+test_interrupted_before_replace (__main__.WindowsCheckpoint.test_interrupted_before_replace) ... ok
+test_interrupted_while_staging (__main__.WindowsCheckpoint.test_interrupted_while_staging) ... ok
+test_manual_disposable_direct_copy_of_historical_fixture_resumes (__main__.WindowsCheckpoint.test_manual_disposable_direct_copy_of_historical_fixture_resumes) ... ok
+test_named_collision_does_not_replace (__main__.WindowsCheckpoint.test_named_collision_does_not_replace) ... ok
+test_native_sharing_failure_preserves_primary_and_stage (__main__.WindowsCheckpoint.test_native_sharing_failure_preserves_primary_and_stage) ... ok
+test_regular_rollover_uses_native_replace_once (__main__.WindowsCheckpoint.test_regular_rollover_uses_native_replace_once) ... ok
+test_relative_symlink_load_refuses_but_explicit_api_save_keeps_alias (__main__.WindowsCheckpoint.test_relative_symlink_load_refuses_but_explicit_api_save_keeps_alias) ... skipped 'Windows symlink creation unavailable (WinError 1314)'
+test_symlink_path_refusals_are_nonmutating (__main__.WindowsCheckpoint.test_symlink_path_refusals_are_nonmutating) ... skipped 'Windows symlink creation unavailable (WinError 1314)'
+test_symlinked_ancestor_refused (__main__.WindowsCheckpoint.test_symlinked_ancestor_refused) ... skipped 'Windows symlink creation unavailable (WinError 1314)'
+
+======================================================================
+FAIL: test_hard_link_load_save_and_research_copy_out_refuse (__main__.WindowsCheckpoint.test_hard_link_load_save_and_research_copy_out_refuse)
+----------------------------------------------------------------------
+OSError: primary checkpoint is not multiply hard-linked; no copy-out needed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORK_ROOT>\windows_pr10_probe.py", line 171, in test_hard_link_load_save_and_research_copy_out_refuse
+    with self.assertRaisesRegex(OSError, "safe no-follow/nonblocking read flags unavailable"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "safe no-follow/nonblocking read flags unavailable" does not match "primary checkpoint is not multiply hard-linked; no copy-out needed"
+
+----------------------------------------------------------------------
+Ran 12 tests in 24.427s
+
+FAILED (failures=1, skipped=3)
+PROBE_EXIT=1
