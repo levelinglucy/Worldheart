@@ -69,9 +69,26 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
             self.skipTest("symlink unavailable: %s" % exc)
         return w
 
+    def guarded_alias_supported(self):
+        return hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_NONBLOCK")
+
+    def assert_missing_guard_refusal(self):
+        with self.assertRaisesRegex(OSError, "no safe descriptor flags"):
+            worldheart.World.load()
+        with self.assertRaisesRegex(OSError, "no safe descriptor flags"):
+            worldheart.World(seed=9809).save()
+
     def test_world_api_resumes_and_saves_through_trusted_relative_alias(self):
         self.make_alias()
         original = self.target.read_bytes()
+        if not self.guarded_alias_supported():
+            self.assert_missing_guard_refusal()
+            self.assertEqual(self.target.read_bytes(), original)
+            self.assertTrue(self.alias.is_symlink())
+            self.assertEqual(os.readlink(self.alias), self.target.name)
+            self.assertFalse(Path(str(self.target) + ".tmp").exists())
+            self.assertFalse(Path(str(self.alias) + ".tmp").exists())
+            return
         resumed = worldheart.World.load()
         self.assertEqual(resumed.seed, 9801)
         resumed.tick += 1
@@ -139,8 +156,11 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         original = self.target.read_bytes()
         stale = Path(str(self.target) + ".tmp")
         stale.write_bytes(b"do not erase recovery evidence")
-        with self.assertRaises(FileExistsError):
-            worldheart.World(seed=9803).save()
+        if self.guarded_alias_supported():
+            with self.assertRaises(FileExistsError):
+                worldheart.World(seed=9803).save()
+        else:
+            self.assert_missing_guard_refusal()
         self.assertEqual(self.target.read_bytes(), original)
         self.assertEqual(stale.read_bytes(), b"do not erase recovery evidence")
         self.assertTrue(self.alias.is_symlink())
@@ -150,8 +170,11 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         before = self.target.read_bytes()
         stale = Path(str(self.alias) + ".tmp")
         stale.write_bytes(b"older alias temp evidence")
-        with self.assertRaises(FileExistsError):
-            worldheart.World(seed=9811).save()
+        if self.guarded_alias_supported():
+            with self.assertRaises(FileExistsError):
+                worldheart.World(seed=9811).save()
+        else:
+            self.assert_missing_guard_refusal()
         self.assertEqual(before, self.target.read_bytes())
         self.assertEqual(stale.read_bytes(), b"older alias temp evidence")
         self.assertFalse(Path(str(self.target) + ".tmp").exists())
@@ -173,6 +196,17 @@ class TrustedCheckpointAliasContract(unittest.TestCase):
         original = self.target.read_bytes()
         outsider = self.data / "other.wh"
         outsider.write_bytes(b"sentinel")
+        if not self.guarded_alias_supported():
+            with mock.patch.object(worldheart.pickle, "dumps") as dumps:
+                self.assert_missing_guard_refusal()
+                dumps.assert_not_called()
+            self.assertEqual(self.target.read_bytes(), original)
+            self.assertEqual(outsider.read_bytes(), b"sentinel")
+            self.assertTrue(self.alias.is_symlink())
+            self.assertEqual(os.readlink(self.alias), self.target.name)
+            self.assertFalse(Path(str(self.target) + ".tmp").exists())
+            self.assertFalse(Path(str(self.alias) + ".tmp").exists())
+            return
         original_dumps = worldheart.pickle.dumps
 
         def swap_alias(*args, **kwargs):
