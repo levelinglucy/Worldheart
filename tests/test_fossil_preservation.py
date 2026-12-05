@@ -25,9 +25,10 @@ class FossilPreservationTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="worldheart-fossils-")
         previous_cwd = os.getcwd()
-        os.chdir(self.directory.name)
-        self.addCleanup(os.chdir, previous_cwd)
+        # Cleanups are LIFO: leave the directory before attempting removal.
         self.addCleanup(self.directory.cleanup)
+        self.addCleanup(os.chdir, previous_cwd)
+        os.chdir(self.directory.name)
 
     def fossil_files(self):
         return sorted(Path(worldheart.SAVE_DIR).glob("fossil_*.json"))
