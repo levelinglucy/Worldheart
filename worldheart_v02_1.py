@@ -147,6 +147,16 @@ class Structure:
 # 03. WORLD
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _unique_checkpoint_fields(pairs):
+    """Reject ambiguous JSON fields before canonical validation or decoding."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate canonical checkpoint field: %s" % key)
+        result[key] = value
+    return result
+
+
 def _canonical_payload(envelope):
     expected = {"version", "seed", "tick", "hash", "format", "ordering_mode",
                 "state_payload"}
@@ -263,8 +273,9 @@ class World:
                 0o600,
             )
             try:
-                if not stat.S_ISREG(os.fstat(fd).st_mode):
-                    return  # No writing to existing FIFOs, devices or sockets.
+                info = os.fstat(fd)
+                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                    return  # No writes to special files or shared hard links.
                 with os.fdopen(fd, "a", encoding="utf-8") as journal:
                     fd = None  # The context manager now owns this descriptor.
                     journal.write(record)
@@ -822,7 +833,8 @@ class World:
                 if os.path.islink(filename) or not stat.S_ISREG(os.lstat(filename).st_mode):
                     raise ValueError("Canonical rolling target is not a direct regular file")
                 with open(filename, "r", encoding="utf-8") as existing:
-                    _canonical_payload(json.load(existing))
+                    _canonical_payload(json.load(
+                        existing, object_pairs_hook=_unique_checkpoint_fields))
         else:
             parent = os.path.normcase(os.path.realpath(os.path.dirname(filename)))
             if parent == os.path.normcase(os.path.realpath(CANONICAL_SAVE_DIR)):
@@ -893,7 +905,10 @@ class World:
         save_dir = _ordering_save_dir(ordering_mode)
         filename = filename or os.path.join(save_dir, SAVE_FILE)
         with open(filename, "r", encoding="utf-8") as f:
-            envelope = json.load(f)
+            if ordering_mode == CANONICAL_ORDERING:
+                envelope = json.load(f, object_pairs_hook=_unique_checkpoint_fields)
+            else:
+                envelope = json.load(f)
         if ordering_mode == CANONICAL_ORDERING:
             payload = _canonical_payload(envelope)
         else:
