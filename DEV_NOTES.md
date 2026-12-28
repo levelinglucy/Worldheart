@@ -6,8 +6,8 @@
 legacy trajectories or silently migrating old worlds. **Integration:** Draft
 [PR #16](https://github.com/levelinglucy/Worldheart/pull/16), unmerged.
 **Validation:** Exact revision-specific hosted outcomes are recorded in the PR.
-The CLI implementation at `57793918` passed the hosted regression suite;
-see [run 52247536778](https://github.com/levelinglucy/Worldheart/actions/runs/52247536778).
+The missing-latest recovery repair at `6e2b9eff` passed the hosted suite;
+see [exact validation](https://github.com/levelinglucy/Worldheart/pull/16#issuecomment-8153204504).
 **Release:** Unreleased. The earlier summary below describes predecessor work.
 
 **Decision:** Parse explicit mode choices before selecting a world, with long
@@ -22,11 +22,19 @@ open. Display the selected mode. No migration or cross-mode fallback.
 bounds; any canonical marker selects the exact current canonical envelope schema,
 with no fallback. Canonical reports identify format and mode; pair comparison
 requires matching recorded format/mode as well as version and seed. The inspector
-never imports the simulator, decompresses or unpickles state. The new synthetic
-CLI regressions are committed; execution is not yet observed.
+never imports the simulator, decompresses or unpickles state. The synthetic inspector and CLI gates have passed hosted execution.
 
-**Next:** Validate the inspector and adverse recovery paths, then obtain independent
-review before integration.
+**Storage decision:** Both modes check directory isolation before world writes.
+When canonical rolling latest is missing, permit Genesis only if its directory
+is absent or empty; refuse any surviving entry or inspection failure. Preserve
+all evidence, including named saves, temporary files, journals and fossils.
+Never automatically promote an orphan or guess its lineage. For a new world,
+use a separate clean working directory. Legacy intentional start-new behavior
+is otherwise retained. A directory scan is not a lock; concurrent writers and
+path substitutions remain outside the contract. See [recovery guide](./docs/RECOVERY.md).
+
+**Next:** Obtain independent review of the current draft and verify applicable
+checks before any integration; assess further adverse cases on substantive evidence.
 Actual user saves, concurrent path substitution, cross-runtime reproducibility,
 Pythonista arguments and untrusted pickle safety are not established. The
 canonical mode's separate path is not a security sandbox.
