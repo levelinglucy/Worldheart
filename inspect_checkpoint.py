@@ -15,6 +15,10 @@ import sys
 MAX_FILE_BYTES = 16 * 1024 * 1024
 # Bound decimal-to-int conversion even on Python runtimes without a built-in cap.
 MAX_JSON_INT_DIGITS = 4096
+CANONICAL_FORMAT = "worldheart-checkpoint-v2"
+CANONICAL_ORDERING = "canonical-neighbor-v2"
+CANONICAL_VERSION = "0.2.1-rc1"
+LEGACY_ORDERING = "legacy-set-v1"
 
 
 def _unique_pairs(pairs):
@@ -65,13 +69,24 @@ def inspect(path):
                           parse_constant=_reject_constant, parse_int=_bounded_integer)
     if not isinstance(envelope, dict):
         raise ValueError("Checkpoint envelope must be a JSON object")
-    for key in ("version", "seed", "tick", "payload", "hash"):
+    # Any canonical marker requires the complete known schema. Never
+    # reinterpret a malformed or mixed canonical envelope as legacy.
+    canonical = any(key in envelope for key in ("format", "ordering_mode", "state_payload"))
+    payload_key = "state_payload" if canonical else "payload"
+    required = {"version", "seed", "tick", payload_key, "hash"}
+    if canonical:
+        required.update(("format", "ordering_mode"))
+        if (set(envelope) != required or envelope["format"] != CANONICAL_FORMAT
+                or envelope["ordering_mode"] != CANONICAL_ORDERING
+                or envelope["version"] != CANONICAL_VERSION):
+            raise ValueError("Invalid or unsupported canonical checkpoint envelope")
+    for key in sorted(required):
         if key not in envelope:
             raise ValueError("Missing checkpoint field: %s" % key)
     version = envelope["version"]
     seed = envelope["seed"]
     tick = envelope["tick"]
-    payload_hex = envelope["payload"]
+    payload_hex = envelope[payload_key]
     stored_hash = envelope["hash"]
     if not isinstance(version, str) or len(version) > 128:
         raise ValueError("Invalid checkpoint version")
@@ -86,7 +101,7 @@ def inspect(path):
     except ValueError as exc:
         raise ValueError("Invalid hexadecimal payload") from exc
     actual = hashlib.blake2b(payload, digest_size=8).hexdigest()
-    return {
+    report = {
         "status": "checksum_matches" if hmac.compare_digest(actual, stored_hash) else "checksum_mismatch",
         "version": version,
         "seed": seed,
@@ -95,13 +110,18 @@ def inspect(path):
         "payload_bytes": len(payload),
         "warning": "Checksum is not authenticity or a guarantee of safe or recoverable pickle",
     }
+    # Keep the existing legacy single-file JSON contract intact.
+    if canonical:
+        report["format"] = CANONICAL_FORMAT
+        report["ordering_mode"] = CANONICAL_ORDERING
+    return report
 
 
 def compare_inspections(first, second):
     """Compare outer recorded identity and ticks only when both checksums match.
 
     Even apparently matching envelopes cannot prove chronology or common ancestry.
-    A bad checksum or different claimed seed/version suppresses tick ordering.
+    A bad checksum or different claimed seed/version/mode suppresses tick ordering.
     """
     result = {
         "status": "not_comparable",
@@ -110,7 +130,10 @@ def compare_inspections(first, second):
     }
     if first["status"] != "checksum_matches" or second["status"] != "checksum_matches":
         result["status"] = "checksum_mismatch"
-    elif first["version"] != second["version"] or first["seed"] != second["seed"]:
+    elif (first["version"] != second["version"] or first["seed"] != second["seed"]
+          or first.get("ordering_mode", LEGACY_ORDERING)
+          != second.get("ordering_mode", LEGACY_ORDERING)
+          or first.get("format") != second.get("format")):
         result["status"] = "different_recorded_identity"
     else:
         delta = second["tick"] - first["tick"]
