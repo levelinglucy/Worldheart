@@ -64,6 +64,10 @@ ANOMALY_COOLDOWN = 2500
 FOSSIL_LIMIT = 80
 
 SAVE_DIR = "WORLDHEART_V02_DATA"
+CANONICAL_SAVE_DIR = "WORLDHEART_CANONICAL_V2_DATA"
+LEGACY_ORDERING = "legacy-set-v1"
+CANONICAL_ORDERING = "canonical-neighbor-v2"
+CANONICAL_FORMAT = "worldheart-checkpoint-v2"
 SAVE_FILE = "worldheart_v02_latest.wh"
 EVENT_FILE = "worldheart_v02_events.jsonl"
 
@@ -142,8 +146,46 @@ class Structure:
 # 03. WORLD
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _canonical_payload(envelope):
+    expected = {"version", "seed", "tick", "hash", "format", "ordering_mode",
+                "state_payload"}
+    if (not isinstance(envelope, dict) or set(envelope) != expected
+            or envelope["format"] != CANONICAL_FORMAT
+            or envelope["ordering_mode"] != CANONICAL_ORDERING
+            or envelope["version"] != VERSION
+            or type(envelope["seed"]) is not int
+            or type(envelope["tick"]) is not int or envelope["tick"] < 0
+            or not isinstance(envelope["state_payload"], str)
+            or not isinstance(envelope["hash"], str)):
+        raise ValueError("Invalid canonical checkpoint envelope")
+    payload = bytes.fromhex(envelope["state_payload"])
+    if stable_hash(payload) != envelope["hash"]:
+        raise ValueError("Checkpoint integrity failure")
+    return payload
+
+
+def _ordering_save_dir(mode):
+    if mode == LEGACY_ORDERING:
+        return SAVE_DIR
+    if mode != CANONICAL_ORDERING:
+        raise ValueError("Unknown ordering mode")
+    # Distinct controlled directories; this is not a concurrent path guard.
+    legacy = os.path.normcase(os.path.realpath(SAVE_DIR))
+    canonical = os.path.normcase(os.path.realpath(CANONICAL_SAVE_DIR))
+    try:
+        shared = os.path.commonpath((legacy, canonical))
+    except ValueError:  # Separate Windows drives
+        shared = None
+    if shared in (legacy, canonical):
+        raise ValueError("Canonical and legacy storage must be disjoint")
+    return CANONICAL_SAVE_DIR
+
+
 class World:
-    def __init__(self, seed=DEFAULT_SEED):
+    def __init__(self, seed=DEFAULT_SEED, *, ordering_mode=LEGACY_ORDERING):
+        _ordering_save_dir(ordering_mode)  # Validate before genesis writes.
+        if ordering_mode == CANONICAL_ORDERING:
+            self._ordering_mode = ordering_mode
         self.seed = int(seed)
         self.rng = random.Random(self.seed)
         self.tick = 0
@@ -172,6 +214,14 @@ class World:
         self._disk_writes_enabled = True  # Legacy worlds default to True via _can_write_disk().
         self.genesis()
 
+    @property
+    def ordering_mode(self):
+        # Old pickles bypass __init__; preserve their attributes and semantics.
+        return getattr(self, "_ordering_mode", LEGACY_ORDERING)
+
+    def _save_dir(self):
+        return _ordering_save_dir(self.ordering_mode)
+
     def genesis(self):
         # Ring + sparse random chords. No geometry is exposed to structures.
         n = len(self.nodes)
@@ -198,7 +248,8 @@ class World:
         if not self._can_write_disk():
             return  # Counterfactual forks keep events in memory only.
         try:
-            safe_mkdir(SAVE_DIR)
+            save_dir = self._save_dir()
+            safe_mkdir(save_dir)
             # Journal writes are best-effort, never an excuse to follow a
             # final-component symlink or wait for a named pipe's reader.
             # Without both OS guards, retain the in-memory event only.
@@ -207,7 +258,7 @@ class World:
             if nofollow is None or nonblock is None:
                 return
             record = json.dumps(e, separators=(",", ":")) + "\n"
-            path = os.path.join(SAVE_DIR, EVENT_FILE)
+            path = os.path.join(save_dir, EVENT_FILE)
             fd = os.open(
                 path, os.O_WRONLY | os.O_APPEND | os.O_CREAT | nofollow | nonblock,
                 0o600,
@@ -543,7 +594,10 @@ class World:
             a = self.rng.randrange(len(self.nodes))
             if not self.nodes[a].edges:
                 continue
-            b = self.rng.choice(tuple(self.nodes[a].edges))
+            edges = self.nodes[a].edges
+            candidates = (sorted(edges) if self.ordering_mode == CANONICAL_ORDERING
+                          else tuple(edges))
+            b = self.rng.choice(candidates)
             na, nb = self.nodes[a], self.nodes[b]
             if na.charge > nb.charge + 1:
                 na.charge -= 1; nb.charge += 1
@@ -716,12 +770,13 @@ class World:
             return  # Fossil remains inspectable on the private fork only.
         stage = None
         try:
-            safe_mkdir(SAVE_DIR)
+            save_dir = self._save_dir()
+            safe_mkdir(save_dir)
             root = "fossil_%012d" % self.tick
             # Serialize away from final fossil names. A failed or interrupted
             # write must not expose a partial JSON document as a real fossil.
             with tempfile.NamedTemporaryFile(
-                mode="w", encoding="utf-8", dir=SAVE_DIR,
+                mode="w", encoding="utf-8", dir=save_dir,
                 prefix=root + "_", suffix=".json.tmp", delete=False
             ) as f:
                 stage = f.name
@@ -733,7 +788,7 @@ class World:
             for slot in range(1000):
                 name = root + ("_%03d" % slot if slot else "") + ".json"
                 try:
-                    os.link(stage, os.path.join(SAVE_DIR, name))
+                    os.link(stage, os.path.join(save_dir, name))
                     break
                 except FileExistsError:
                     continue
@@ -756,8 +811,24 @@ class World:
     def save(self, filename=None, replace_existing=True):
         if not self._can_write_disk():
             raise RuntimeError("Counterfactual fork: disk persistence is disabled")
-        safe_mkdir(SAVE_DIR)
-        filename = filename or os.path.join(SAVE_DIR, SAVE_FILE)
+        save_dir = self._save_dir()
+        filename = os.fspath(filename or os.path.join(save_dir, SAVE_FILE))
+        if self.ordering_mode == CANONICAL_ORDERING:
+            parent = os.path.normcase(os.path.realpath(os.path.dirname(filename)))
+            if parent != os.path.normcase(os.path.realpath(save_dir)):
+                raise ValueError("Canonical checkpoint must stay in canonical storage")
+            # Refuse a pre-existing noncanonical or malformed rolling target.
+            # Controlled directories only; no concurrent-writer guarantee.
+            if replace_existing and os.path.lexists(filename):
+                if os.path.islink(filename) or not stat.S_ISREG(os.lstat(filename).st_mode):
+                    raise ValueError("Canonical rolling target is not a direct regular file")
+                with open(filename, "r", encoding="utf-8") as existing:
+                    _canonical_payload(json.load(existing))
+        else:
+            parent = os.path.normcase(os.path.realpath(os.path.dirname(filename)))
+            if parent == os.path.normcase(os.path.realpath(CANONICAL_SAVE_DIR)):
+                raise ValueError("Legacy checkpoint cannot target canonical storage")
+        safe_mkdir(save_dir)
         state = pickle.dumps(self, protocol=pickle.HIGHEST_PROTOCOL)
         payload = zlib.compress(state, 6)
         envelope = {
@@ -767,6 +838,10 @@ class World:
             "hash": stable_hash(payload),
             "payload": payload.hex(),
         }
+        if self.ordering_mode == CANONICAL_ORDERING:
+            envelope["format"] = CANONICAL_FORMAT
+            envelope["ordering_mode"] = CANONICAL_ORDERING
+            envelope["state_payload"] = envelope.pop("payload")
         # An interrupted save may have left recoverable bytes in this path.
         # Never silently truncate it (or follow an existing symlink).
         temp = filename + ".tmp"
@@ -806,24 +881,37 @@ class World:
     def save_named(self, label=None):
         if not self._can_write_disk():
             raise RuntimeError("Counterfactual fork: disk persistence is disabled")
-        safe_mkdir(SAVE_DIR)
         if not label:
             label = "checkpoint"
         clean = "".join(c if c.isalnum() or c in "-_" else "_" for c in str(label))[:40]
         filename = os.path.join(
-            SAVE_DIR, "%s_t%012d.wh" % (clean or "checkpoint", self.tick)
+            self._save_dir(), "%s_t%012d.wh" % (clean or "checkpoint", self.tick)
         )
         return self.save(filename, replace_existing=False)
 
     @staticmethod
-    def load(filename=None):
-        filename = filename or os.path.join(SAVE_DIR, SAVE_FILE)
+    def load(filename=None, *, ordering_mode=LEGACY_ORDERING):
+        save_dir = _ordering_save_dir(ordering_mode)
+        filename = filename or os.path.join(save_dir, SAVE_FILE)
         with open(filename, "r", encoding="utf-8") as f:
             envelope = json.load(f)
-        payload = bytes.fromhex(envelope["payload"])
-        if stable_hash(payload) != envelope["hash"]:
-            raise ValueError("Checkpoint integrity failure")
+        if ordering_mode == CANONICAL_ORDERING:
+            payload = _canonical_payload(envelope)
+        else:
+            if isinstance(envelope, dict) and any(
+                    key in envelope for key in ("format", "ordering_mode", "state_payload")):
+                raise ValueError("Canonical or unknown checkpoint; no implicit migration")
+            payload = bytes.fromhex(envelope["payload"])
+            if stable_hash(payload) != envelope["hash"]:
+                raise ValueError("Checkpoint integrity failure")
+        # Checkpoints are trusted inputs only. A matching hash is not authentication.
         world = pickle.loads(zlib.decompress(payload))
+        if not isinstance(world, World) or world.ordering_mode != ordering_mode:
+            raise ValueError("Checkpoint state ordering mode mismatch")
+        if ordering_mode == CANONICAL_ORDERING and (
+                type(world.seed) is not int or type(world.tick) is not int
+                or world.seed != envelope["seed"] or world.tick != envelope["tick"]):
+            raise ValueError("Canonical checkpoint state metadata mismatch")
         return world
 
     def fork(self, disk_writes_enabled=None):
