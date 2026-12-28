@@ -18,8 +18,15 @@ declined. Canonical resume checks the final path is a direct regular file
 before reading; this is a controlled-directory check, not a race-free file
 open. Display the selected mode. No migration or cross-mode fallback.
 
-**Next:** Extend the bounded read-only inspector for both envelopes and prevent
-cross-mode pair ranking; obtain independent review before integration.
+**Inspector decision:** Keep the legacy report schema and existing resource/path
+bounds; any canonical marker selects the exact current canonical envelope schema,
+with no fallback. Canonical reports identify format and mode; pair comparison
+requires matching recorded format/mode as well as version and seed. The inspector
+never imports the simulator, decompresses or unpickles state. The new synthetic
+CLI regressions are committed; execution is not yet observed.
+
+**Next:** Validate the inspector and adverse recovery paths, then obtain independent
+review before integration.
 Actual user saves, concurrent path substitution, cross-runtime reproducibility,
 Pythonista arguments and untrusted pickle safety are not established. The
 canonical mode's separate path is not a security sandbox.
