@@ -6,6 +6,7 @@ Changes are listed newest first. A version number in this document does not by i
 
 - Add explicit `--ordering-mode canonical-neighbor-v2` and preserve legacy as the default. Keep canonical checkpoints and observer artifacts in a separate namespace with an incompatible envelope; no implicit migration.
 - Select the requested namespace before Genesis or recovery, show the mode in the observer, refuse unknown options/modes before disk writes, and stop if canonical recovery is declined or fails. Canonical recovery refuses nonregular final checkpoint paths. Existing legacy intentional Genesis semantics are unchanged.
+- Refuse aliased legacy/canonical storage in either mode before world writes. Refuse canonical Genesis if latest is missing but any directory entry survives or storage cannot be inspected; preserve orphaned recovery evidence without automatic promotion.
 - Extend the read-only inspector to the exact known canonical envelope; retain legacy report fields and exit codes, refuse mixed/unknown canonical envelopes, and suppress tick ranking across formats/modes. No decompression or unpickling.
 - See [PR #16](https://github.com/levelinglucy/Worldheart/pull/16) for exact execution evidence. Independent review, cross-version and device validation remain separate gates; no stable release.
 
