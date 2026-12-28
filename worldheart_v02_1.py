@@ -166,9 +166,7 @@ def _canonical_payload(envelope):
 
 
 def _ordering_save_dir(mode):
-    if mode == LEGACY_ORDERING:
-        return SAVE_DIR
-    if mode != CANONICAL_ORDERING:
+    if mode not in (LEGACY_ORDERING, CANONICAL_ORDERING):
         raise ValueError("Unknown ordering mode")
     # Distinct controlled directories; this is not a concurrent path guard.
     legacy = os.path.normcase(os.path.realpath(SAVE_DIR))
@@ -179,7 +177,7 @@ def _ordering_save_dir(mode):
         shared = None
     if shared in (legacy, canonical):
         raise ValueError("Canonical and legacy storage must be disjoint")
-    return CANONICAL_SAVE_DIR
+    return SAVE_DIR if mode == LEGACY_ORDERING else CANONICAL_SAVE_DIR
 
 
 class World:
