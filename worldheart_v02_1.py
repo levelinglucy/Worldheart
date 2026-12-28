@@ -1131,6 +1131,25 @@ def choose_world(ordering_mode=LEGACY_ORDERING):
                 print("Existing checkpoint preserved; no new universe was started.")
                 print("Keep the complete data directory. To start anew, use a clean working directory.")
                 raise SystemExit(1)
+    elif canonical:
+        # A missing rolling save is not proof of an unused universe.
+        # Inspect without creating anything; retain all orphaned evidence.
+        try:
+            try:
+                os.lstat(save_dir)
+            except FileNotFoundError:
+                occupied = False
+            else:
+                with os.scandir(save_dir) as entries:
+                    occupied = next(entries, None) is not None
+        except OSError as e:
+            print("Cannot inspect canonical storage:", e)
+            raise SystemExit(1)
+        if occupied:
+            print("Canonical storage is not empty and the latest checkpoint is missing.")
+            print("Keep the complete data directory; inspect surviving checkpoints before recovery.")
+            print("To start anew, use a clean working directory.")
+            raise SystemExit(1)
     raw = input("Genesis seed [%s]: " % DEFAULT_SEED).strip()
     try:
         seed = int(raw) if raw else DEFAULT_SEED
