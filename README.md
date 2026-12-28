@@ -37,8 +37,8 @@ directory. Do not copy or migrate checkpoints between modes; the canonical
 envelope is intentionally incompatible with older readers. Keep both data
 directories backed up and use only trusted, locally generated checkpoints
 in controlled directories. Neither mode supports safe untrusted pickle loading.
-Canonical inspector support is not implemented yet; the inspector instructions
-below apply to legacy checkpoints. See [draft PR #16](https://github.com/levelinglucy/Worldheart/pull/16)
+The read-only inspector below accepts both known envelopes without decoding
+stored world state. See [draft PR #16](https://github.com/levelinglucy/Worldheart/pull/16)
 for exact validation; cross-version and Pythonista replay remain unverified.
 
 ## Read-only envelope inspection
@@ -48,6 +48,8 @@ Before deciding whether to resume a **trusted** checkpoint, you can inspect its 
 ```bash
 python3 inspect_checkpoint.py WORLDHEART_V02_DATA/worldheart_v02_latest.wh
 ```
+
+For a canonical checkpoint, substitute `WORLDHEART_CANONICAL_V2_DATA/` for the legacy directory above. Canonical reports also include the format and ordering mode; legacy single-file JSON retains its existing fields. Unknown or mixed canonical envelopes are refused.
 
 The utility returns JSON metadata (version, seed, tick, payload length and BLAKE2b checksum comparison), with exit codes 0 = checksum matches, 1 = mismatch, 2 = refused/invalid input. It makes no writes, refuses symlinks, multiply linked files, nonregular inputs and files above 16 MiB, and JSON integer tokens longer than 4096 decimal digits; it requires no-follow/nonblocking OS flags. A checksum match **does not authenticate the sender or establish safe pickle loading, semantic validity or recoverability**. Parent-directory path substitution and concurrent mutations are not fully defended; inspect copies in a controlled private directory. Pythonista flag support remains unverified. See [recovery guidance](./docs/RECOVERY.md).
 
@@ -59,13 +61,13 @@ python3 inspect_checkpoint.py WORLDHEART_V02_DATA/worldheart_v02_latest.wh --aga
 ```
 
 This reads each envelope independently and does not change either file. If both
-checksums match and the saved version and seed agree, it reports the signed tick
+checksums match and the saved version, seed and ordering format agree, it reports the signed tick
 difference and which **recorded tick** is higher. Otherwise it declines to rank
 them. A mismatch yields exit code 1; malformed/unreadable input yields 2 with
 no partial JSON report. **Neither a higher tick nor matching seed/version proves
 a newer or recoverable world**; never promote, delete or load a candidate on
 this report alone. Keep both originals and inspect copies in a trusted directory.
-The single-file JSON output and exit codes remain unchanged.
+The legacy single-file JSON output and all exit codes remain unchanged. Cross-mode comparisons never rank ticks.
 
 ## What a probe actually measures
 
