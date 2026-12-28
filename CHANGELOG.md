@@ -2,6 +2,12 @@
 
 Changes are listed newest first. A version number in this document does not by itself indicate a published stable release.
 
+## Unreleased — experimental canonical ordering (draft PR #16)
+
+- Add explicit `--ordering-mode canonical-neighbor-v2` and preserve legacy as the default. Keep canonical checkpoints and observer artifacts in a separate namespace with an incompatible envelope; no implicit migration.
+- Select the requested namespace before Genesis or recovery, show the mode in the observer, refuse unknown options/modes before disk writes, and stop if canonical recovery is declined or fails. Canonical recovery refuses nonregular final checkpoint paths. Existing legacy intentional Genesis semantics are unchanged.
+- See [PR #16](https://github.com/levelinglucy/Worldheart/pull/16) for exact execution evidence. Canonical inspection, independent review, cross-version and device validation remain separate gates; no stable release.
+
 ## Unreleased — bounded checkpoint JSON integer conversion
 
 - Set an explicit 4096-digit cap on JSON integer tokens before conversion, including unknown nested fields, to avoid costly parsing on Python versions or settings without their own limit. Normal checkpoints, checksum inspection and paired tick comparisons remain unchanged; unusually enormous integer fields are refused.
