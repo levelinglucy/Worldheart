@@ -15,6 +15,7 @@
 #
 # Standard library only.
 
+import argparse
 import os
 import stat
 import sys
@@ -1009,6 +1010,7 @@ def render(world, paused=False):
     for line in tiny_map(world):
         print("│  %-43s│" % line[:43])
     print("├───────────────────────────────────────────────┤")
+    print("│ ordering        %-29s│" % world.ordering_mode)
     print("│ transition      %-29s│" % f"{world.tick:,}")
     print("│ active forms    %-29s│" % f"{m['active']:,}")
     print("│ pattern forms   %-29s│" % f"{m['distinct_patterns']:,}")
@@ -1103,16 +1105,26 @@ def genesis_screen():
 ╰───────────────────────────────────────────────╯
 """)
 
-def choose_world():
+def choose_world(ordering_mode=LEGACY_ORDERING):
+    save_dir = _ordering_save_dir(ordering_mode)
+    canonical = ordering_mode == CANONICAL_ORDERING
     genesis_screen()
-    latest = os.path.join(SAVE_DIR, SAVE_FILE)
+    latest = os.path.join(save_dir, SAVE_FILE)
     # A dangling symlink is still occupied checkpoint evidence. os.path.exists()
     # follows links and incorrectly treated it as a safe, empty Genesis slot.
     if os.path.lexists(latest):
-        ans = input("Resume preserved universe? [Y/n; n starts anew and may replace this save] ").strip().lower()
+        prompt = ("Resume preserved canonical universe? [Y/n; n exits without changes] "
+                  if canonical else
+                  "Resume preserved universe? [Y/n; n starts anew and may replace this save] ")
+        ans = input(prompt).strip().lower()
+        if canonical and ans in ("n", "no"):
+            print("Existing checkpoint preserved; no new universe was started.")
+            raise SystemExit(1)
         if ans not in ("n", "no"):
             try:
-                w = World.load(latest)
+                if canonical and not stat.S_ISREG(os.lstat(latest).st_mode):
+                    raise ValueError("Canonical checkpoint is not a direct regular file")
+                w = World.load(latest, ordering_mode=ordering_mode)
                 print("Recovered transition", w.tick)
                 time.sleep(0.6)
                 return w
@@ -1126,10 +1138,14 @@ def choose_world():
         seed = int(raw) if raw else DEFAULT_SEED
     except ValueError:
         seed = int(stable_hash(raw), 16)
-    return World(seed)
+    return World(seed, ordering_mode=ordering_mode)
 
-def main():
-    world = choose_world()
+def main(argv=()):
+    parser = argparse.ArgumentParser(description="Worldheart computational ecology", allow_abbrev=False)
+    parser.add_argument("--ordering-mode", choices=(LEGACY_ORDERING, CANONICAL_ORDERING),
+                        default=LEGACY_ORDERING, help="Simulation ordering and checkpoint namespace")
+    args = parser.parse_args(argv)
+    world = choose_world(args.ordering_mode)
     paused = False
     render(world, paused)
 
@@ -1196,4 +1212,4 @@ def main():
         print("  %.0f transitions/sec" % (total / elapsed))
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
