@@ -33,8 +33,17 @@ use a separate clean working directory. Legacy intentional start-new behavior
 is otherwise retained. A directory scan is not a lock; concurrent writers and
 path substitutions remain outside the contract. See [recovery guide](./docs/RECOVERY.md).
 
-**Next:** Obtain independent review of the current draft and verify applicable
-checks before any integration; assess further adverse cases on substantive evidence.
+**Independent-review repair:** A fresh-eyes investigation identified two-way hard-linked
+journal contamination and ambiguous canonical JSON accepted by recovery despite
+inspector refusal. The four regression cases now pass on the repair head; see
+[exact hosted evidence](https://github.com/levelinglucy/Worldheart/pull/16#issuecomment-8160018331).
+Require a regular descriptor with one link before journal append, retaining memory
+events when disk logging is refused. Reject duplicate canonical keys before decode
+or rolling-target replacement; keep historical legacy JSON parsing. The descriptor
+check is not a lock, and this is not general inspector/loader parity or a new trust boundary.
+
+**Next:** Verify final documentation head and obtain revised-head independent review;
+verify applicable checks before any integration. Assess further adverse cases on substantive evidence.
 Actual user saves, concurrent path substitution, cross-runtime reproducibility,
 Pythonista arguments and untrusted pickle safety are not established. The
 canonical mode's separate path is not a security sandbox.
