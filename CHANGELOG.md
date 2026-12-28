@@ -2,6 +2,15 @@
 
 Changes are listed newest first. A version number in this document does not by itself indicate a published stable release.
 
+## Unreleased — experimental canonical ordering (draft PR #16)
+
+- Add explicit `--ordering-mode canonical-neighbor-v2` and preserve legacy as the default. Keep canonical checkpoints and observer artifacts in a separate namespace with an incompatible envelope; no implicit migration.
+- Select the requested namespace before Genesis or recovery, show the mode in the observer, refuse unknown options/modes before disk writes, and stop if canonical recovery is declined or fails. Canonical recovery refuses nonregular final checkpoint paths. Existing legacy intentional Genesis semantics are unchanged.
+- Refuse aliased legacy/canonical storage in either mode before world writes. Refuse canonical Genesis if latest is missing but any directory entry survives or storage cannot be inspected; preserve orphaned recovery evidence without automatic promotion.
+- Extend the read-only inspector to the exact known canonical envelope; retain legacy report fields and exit codes, refuse mixed/unknown canonical envelopes, and suppress tick ranking across formats/modes. No decompression or unpickling.
+- Refuse append to multiply linked event journals in either mode, retaining in-memory events; reject duplicate JSON fields during canonical load and canonical rolling-target inspection. Preserve historical legacy checkpoint parsing. Static controlled paths only; no concurrent-writer or durability guarantee.
+- See [PR #16](https://github.com/levelinglucy/Worldheart/pull/16) for exact execution evidence. Independent review, cross-version and device validation remain separate gates; no stable release.
+
 ## Unreleased — bounded checkpoint JSON integer conversion
 
 - Set an explicit 4096-digit cap on JSON integer tokens before conversion, including unknown nested fields, to avoid costly parsing on Python versions or settings without their own limit. Normal checkpoints, checksum inspection and paired tick comparisons remain unchanged; unusually enormous integer fields are refused.

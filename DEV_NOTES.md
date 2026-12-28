@@ -1,5 +1,53 @@
 # Worldheart — developer notes
 
+## Current draft milestone — canonical replay and CLI
+
+**Goal:** Repair environmental-neighbour ordering without changing historical
+legacy trajectories or silently migrating old worlds. **Integration:** Draft
+[PR #16](https://github.com/levelinglucy/Worldheart/pull/16), unmerged.
+**Validation:** Exact revision-specific hosted outcomes are recorded in the PR.
+The missing-latest recovery repair at `6e2b9eff` passed the hosted suite;
+see [exact validation](https://github.com/levelinglucy/Worldheart/pull/16#issuecomment-8153204504).
+**Release:** Unreleased. The earlier summary below describes predecessor work.
+
+**Decision:** Parse explicit mode choices before selecting a world, with long
+option abbreviations disabled ([Python argparse documentation](https://docs.python.org/3/library/argparse.html#allow-abbrev)).
+Keep legacy as default, preserve intentional legacy start-new behaviour, and
+refuse canonical start-new if the rolling checkpoint exists and recovery is
+declined. Canonical resume checks the final path is a direct regular file
+before reading; this is a controlled-directory check, not a race-free file
+open. Display the selected mode. No migration or cross-mode fallback.
+
+**Inspector decision:** Keep the legacy report schema and existing resource/path
+bounds; any canonical marker selects the exact current canonical envelope schema,
+with no fallback. Canonical reports identify format and mode; pair comparison
+requires matching recorded format/mode as well as version and seed. The inspector
+never imports the simulator, decompresses or unpickles state. The synthetic inspector and CLI gates have passed hosted execution.
+
+**Storage decision:** Both modes check directory isolation before world writes.
+When canonical rolling latest is missing, permit Genesis only if its directory
+is absent or empty; refuse any surviving entry or inspection failure. Preserve
+all evidence, including named saves, temporary files, journals and fossils.
+Never automatically promote an orphan or guess its lineage. For a new world,
+use a separate clean working directory. Legacy intentional start-new behavior
+is otherwise retained. A directory scan is not a lock; concurrent writers and
+path substitutions remain outside the contract. See [recovery guide](./docs/RECOVERY.md).
+
+**Independent-review repair:** A fresh-eyes investigation identified two-way hard-linked
+journal contamination and ambiguous canonical JSON accepted by recovery despite
+inspector refusal. The four regression cases now pass on the repair head; see
+[exact hosted evidence](https://github.com/levelinglucy/Worldheart/pull/16#issuecomment-8160018331).
+Require a regular descriptor with one link before journal append, retaining memory
+events when disk logging is refused. Reject duplicate canonical keys before decode
+or rolling-target replacement; keep historical legacy JSON parsing. The descriptor
+check is not a lock, and this is not general inspector/loader parity or a new trust boundary.
+
+**Next:** Verify final documentation head and obtain revised-head independent review;
+verify applicable checks before any integration. Assess further adverse cases on substantive evidence.
+Actual user saves, concurrent path substitution, cross-runtime reproducibility,
+Pythonista arguments and untrusted pickle safety are not established. The
+canonical mode's separate path is not a security sandbox.
+
 ## Development summary
 
 **Goal:** Protect Worldheart's saved ecology and support bounded inspection of outer checkpoint metadata without executing embedded pickle. The historical `Worldheart simulator` is unchanged.
