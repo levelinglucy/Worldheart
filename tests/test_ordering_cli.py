@@ -92,5 +92,39 @@ class OrderingCLI(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
 
 
+    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks unavailable")
+    def test_legacy_genesis_refuses_aliased_canonical_directory_before_events(self):
+        # A canonical observer journal may survive without a latest checkpoint.
+        canonical = self.root / CANONICAL
+        canonical.mkdir()
+        journal = canonical / "worldheart_v02_events.jsonl"
+        journal.write_bytes(b'{"kind":"preserved synthetic evidence"}\n')
+        try:
+            (self.root / LEGACY).symlink_to(canonical, target_is_directory=True)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest("directory symlink unavailable: %s" % exc)
+        before = {p.name: p.read_bytes() for p in canonical.iterdir()}
+        result = self.cli("17\nq\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual({p.name: p.read_bytes() for p in canonical.iterdir()}, before)
+        self.assertNotIn("Genesis seed", result.stdout)
+
+    @unittest.skipUnless(hasattr(os, "symlink"), "symlinks unavailable")
+    def test_canonical_genesis_refuses_aliased_legacy_directory_before_events(self):
+        legacy = self.root / LEGACY
+        legacy.mkdir()
+        journal = legacy / "worldheart_v02_events.jsonl"
+        journal.write_bytes(b'{"kind":"preserved synthetic evidence"}\n')
+        try:
+            (self.root / CANONICAL).symlink_to(legacy, target_is_directory=True)
+        except (OSError, NotImplementedError) as exc:
+            self.skipTest("directory symlink unavailable: %s" % exc)
+        before = {p.name: p.read_bytes() for p in legacy.iterdir()}
+        result = self.cli("17\nq\n", "--ordering-mode", MODE)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual({p.name: p.read_bytes() for p in legacy.iterdir()}, before)
+        self.assertNotIn("Genesis seed", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
