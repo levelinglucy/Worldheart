@@ -1,5 +1,29 @@
 # Worldheart — developer notes
 
+## Current draft milestone — canonical replay and CLI
+
+**Goal:** Repair environmental-neighbour ordering without changing historical
+legacy trajectories or silently migrating old worlds. **Integration:** Draft
+[PR #16](https://github.com/levelinglucy/Worldheart/pull/16), unmerged.
+**Validation:** Exact revision-specific hosted outcomes are recorded in the PR.
+The CLI implementation at `57793918` passed the hosted regression suite;
+see [run 52247536778](https://github.com/levelinglucy/Worldheart/actions/runs/52247536778).
+**Release:** Unreleased. The earlier summary below describes predecessor work.
+
+**Decision:** Parse explicit mode choices before selecting a world, with long
+option abbreviations disabled ([Python argparse documentation](https://docs.python.org/3/library/argparse.html#allow-abbrev)).
+Keep legacy as default, preserve intentional legacy start-new behaviour, and
+refuse canonical start-new if the rolling checkpoint exists and recovery is
+declined. Canonical resume checks the final path is a direct regular file
+before reading; this is a controlled-directory check, not a race-free file
+open. Display the selected mode. No migration or cross-mode fallback.
+
+**Next:** Extend the bounded read-only inspector for both envelopes and prevent
+cross-mode pair ranking; obtain independent review before integration.
+Actual user saves, concurrent path substitution, cross-runtime reproducibility,
+Pythonista arguments and untrusted pickle safety are not established. The
+canonical mode's separate path is not a security sandbox.
+
 ## Development summary
 
 **Goal:** Protect Worldheart's saved ecology and support bounded inspection of outer checkpoint metadata without executing embedded pickle. The historical `Worldheart simulator` is unchanged.
