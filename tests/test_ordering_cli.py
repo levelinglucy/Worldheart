@@ -126,5 +126,36 @@ class OrderingCLI(unittest.TestCase):
         self.assertNotIn("Genesis seed", result.stdout)
 
 
+    def test_canonical_missing_latest_with_orphan_recovery_evidence_refuses_genesis(self):
+        # A real named checkpoint and journal can outlive a lost rolling save.
+        self.ok(self.cli("31\nn\nfirst\nq\n", "--ordering-mode", MODE))
+        directory = self.root / CANONICAL
+        (directory / LATEST).unlink()
+        before = self.snapshot()
+        self.assertIn(CANONICAL + "/first_t000000000000.wh", before)
+        result = self.cli("42\nq\n", "--ordering-mode", MODE)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Genesis seed", result.stdout)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_canonical_missing_latest_with_interrupted_save_refuses_before_events(self):
+        # Simulate interruption after staging a genuine rolling envelope.
+        self.ok(self.cli("31\nq\n", "--ordering-mode", MODE))
+        directory = self.root / CANONICAL
+        (directory / LATEST).rename(directory / (LATEST + ".tmp"))
+        before = self.snapshot()
+        result = self.cli("42\nq\n", "--ordering-mode", MODE)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Genesis seed", result.stdout)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_canonical_existing_empty_directory_allows_genesis(self):
+        (self.root / CANONICAL).mkdir()
+        self.ok(self.cli("31\nq\n", "--ordering-mode", MODE))
+        env = json.loads((self.root / CANONICAL / LATEST).read_text(encoding="utf-8"))
+        self.assertEqual(env["seed"], 31)
+        self.assertEqual(env["ordering_mode"], MODE)
+
+
 if __name__ == "__main__":
     unittest.main()
